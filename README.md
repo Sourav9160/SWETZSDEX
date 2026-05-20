@@ -10,9 +10,9 @@ Futuristic Pokémon encyclopedia (Gen 1–4) with glassmorphism cyber UI, Expres
 | Backend | Node.js, Express, Mongoose, JWT, Redis |
 | Data | MongoDB (493 Pokémon from PokeAPI) |
 
-## Quick Start
+## Local development
 
-### 1. Start databases
+### 1. Start the databases
 
 ```bash
 docker compose up -d
@@ -40,6 +40,25 @@ npm run dev
 
 App: http://localhost:3000
 
+## Production deployment with Docker Compose
+
+1. Copy the root env example:
+
+```bash
+cp .env.example .env
+```
+
+2. Build and start all services:
+
+```bash
+docker compose up --build -d
+```
+
+3. Open the app:
+
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:5000/api
+
 ## Features
 
 - **Dex** — search, type/gen/region filters, pagination
@@ -63,6 +82,8 @@ App: http://localhost:3000
 
 ## Environment
 
-**Backend** (`backend/.env`): `MONGODB_URI`, `REDIS_URL`, `JWT_SECRET`, `CORS_ORIGIN`
+**Root** (`.env`): `MONGODB_URI`, `REDIS_URL`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CORS_ORIGIN`, `NEXT_PUBLIC_API_URL`
 
-**Frontend** (`frontend/.env.local`): `NEXT_PUBLIC_API_URL=http://localhost:5000/api`
+**Backend** (`backend/.env`): optional when running outside Docker; otherwise the container uses root `.env` values.
+
+**Frontend** (`frontend/.env.local`): optional when running outside Docker; otherwise `NEXT_PUBLIC_API_URL` is passed at build time via Docker.
