@@ -19,6 +19,10 @@ app.use(
 );
 app.use(express.json());
 
+app.get('/', (_req, res) => {
+  res.json({ status: 'online', service: 'SWETZS Neural API', message: 'Use /api/health or API routes under /api' });
+});
+
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'online', service: 'SWETZS Neural API' });
 });
